@@ -1,0 +1,45 @@
+{
+  "project": "shipyard-safety-video-generator",
+  "features": [
+    {
+      "id": "storyboard-generation",
+      "category": "functional",
+      "description": "Generate a 3-scene storyboard from incident input",
+      "priority": "high",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "scene-render-job",
+      "category": "functional",
+      "description": "Create render jobs for each storyboard scene",
+      "priority": "high",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "frame-handoff",
+      "category": "media",
+      "description": "Extract the last frame of a scene and pass it as the next scene reference",
+      "priority": "high",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "final-assembly",
+      "category": "media",
+      "description": "Assemble scene clips into a final mp4 output",
+      "priority": "high",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "media-qc-report",
+      "category": "quality",
+      "description": "Generate a quality control report for continuity, policy, and educational quality",
+      "priority": "medium",
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
