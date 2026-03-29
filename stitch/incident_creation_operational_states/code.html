@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Safety Command - New Incident</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#fbbc00",
+              "on-tertiary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "primary-container": "#002147",
+              "on-primary": "#ffffff",
+              "surface-dim": "#d8dadd",
+              "on-secondary-container": "#035584",
+              "on-tertiary-fixed": "#261a00",
+              "on-primary-fixed": "#001b3d",
+              "on-background": "#191c1e",
+              "primary-fixed-dim": "#aec7f6",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f2f4f7",
+              "surface-bright": "#f7f9fc",
+              "primary": "#000a1e",
+              "on-primary-fixed-variant": "#2d476f",
+              "secondary-container": "#90c9ff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-container": "#ae8100",
+              "primary-fixed": "#d6e3ff",
+              "tertiary-fixed": "#ffdfa0",
+              "surface-container": "#eceef1",
+              "on-secondary-fixed-variant": "#004a75",
+              "on-tertiary-fixed-variant": "#5c4300",
+              "surface-container-highest": "#e0e3e6",
+              "outline-variant": "#c4c6cf",
+              "inverse-surface": "#2d3133",
+              "background": "#f7f9fc",
+              "inverse-on-surface": "#eff1f4",
+              "tertiary": "#100900",
+              "on-surface": "#191c1e",
+              "surface-container-high": "#e6e8eb",
+              "secondary": "#206393",
+              "surface-tint": "#465f88",
+              "secondary-fixed": "#cee5ff",
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9fc",
+              "outline": "#74777f",
+              "inverse-primary": "#aec7f6",
+              "secondary-fixed-dim": "#96ccff",
+              "on-surface-variant": "#44474e",
+              "on-primary-container": "#708ab5",
+              "on-secondary-fixed": "#001d32",
+              "on-error": "#ffffff",
+              "tertiary-container": "#2d1f00",
+              "surface-variant": "#e0e3e6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .font-headline { font-family: 'Manrope', sans-serif; }
+      .font-body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container/30">
+<div class="flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="flex flex-col h-full sticky top-0 left-0 h-screen w-64 border-r-0 bg-slate-100 dark:bg-slate-900 z-50">
+<div class="p-6">
+<div class="text-xl font-bold tracking-tight text-blue-900 dark:text-white font-headline">Maritime Sentinel</div>
+<div class="text-[10px] tracking-wider uppercase text-slate-500 font-bold mt-1">Shipyard OPS</div>
+</div>
+<div class="px-4 py-2">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary py-3 px-4 rounded font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Incident
+                </button>
+</div>
+<nav class="mt-6 flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-xs tracking-wider uppercase font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-900 dark:text-white font-bold border-r-4 border-blue-900 dark:border-blue-400 bg-white/50 dark:bg-slate-800/50 transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-xs tracking-wider uppercase">Safety Log</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="movie_edit">movie_edit</span>
+<span class="text-xs tracking-wider uppercase font-medium">Storyboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-xs tracking-wider uppercase font-medium">Render Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-xs tracking-wider uppercase font-medium">Admin</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-xs tracking-wider uppercase">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-xs tracking-wider uppercase">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50 bg-white dark:bg-slate-950 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<h1 class="text-lg font-black text-blue-950 dark:text-blue-100 font-headline uppercase tracking-tighter">Safety Command</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 font-medium text-sm" href="#">Vessels</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 font-medium text-sm" href="#">Personnel</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 font-medium text-sm" href="#">Equipment</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-bold border border-emerald-100">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        System Status: Active
+                    </div>
+<div class="flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">cloud_done</span>
+<img alt="Administrator profile" class="w-8 h-8 rounded-full object-cover border border-slate-200" data-alt="close-up portrait of a professional ship engineer wearing a blue uniform in a clean industrial setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtOBk91gR2zhGy2rcAnm0fxV_0DvKrLd0C80JpRMK7fVarYnWtnMtc_V_3IlfRmzjzcP0nFmfy40Svn69Q8dAqkmzj2RnX8EEGH42sA9wtzoWZdKYNWSiEcnzRge8P1BPIAR0rlKh5pQC15PX7PyEF7e8waHPhw07VWkApgQ5ZAItG6nxMuZb81oC_CpA2YWi7QLGEzkSo7bJ_V3Vfe_LgmHxLwcSOMC_wx3HgoTf54xGhwOlbMocgFyH5v6eeWdgT_b9m2hGb_XM"/>
+</div>
+</div>
+</header>
+<section class="flex-1 p-8 overflow-y-auto">
+<!-- Header Section -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 text-error font-bold mb-2">
+<span class="material-symbols-outlined text-lg">error</span>
+<span class="text-sm tracking-wide font-headline">Submission Failed: 3 Required Fields Missing</span>
+</div>
+<h2 class="text-4xl font-extrabold text-primary font-headline tracking-tight">Log New Incident</h2>
+<p class="text-slate-500 max-w-2xl mt-2">Document operational anomalies, safety violations, or equipment failures. Precision in reporting saves lives.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors">Discard Draft</button>
+<button class="px-8 py-2 text-sm font-bold bg-primary text-white shadow-lg shadow-primary/20 hover:shadow-none transition-all">Submit Report</button>
+</div>
+</div>
+<!-- Form Layout (Asymmetric Bento Grid) -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Form Section (Left & Middle) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Essential Data Card -->
+<div class="bg-surface-container-lowest p-8 shadow-sm">
+<h3 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
+<span class="w-4 h-[1px] bg-slate-300"></span>
+                                Primary Incident Details
+                            </h3>
+<div class="grid grid-cols-2 gap-8">
+<div class="col-span-2">
+<label class="block text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant mb-2">Incident Headline <span class="text-error">*</span></label>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-error/50 focus:border-error focus:ring-0 text-lg font-medium p-0 pb-2 placeholder:text-slate-300" placeholder="e.g., Crane Alpha Hydraulic Leak - Berth 4" type="text"/>
+<span class="text-[10px] text-error font-bold mt-1 block">Title is required for system indexing.</span>
+</div>
+<div class="col-span-1">
+<label class="block text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant mb-2">Location Zone <span class="text-error">*</span></label>
+<select class="w-full bg-surface-container-lowest border-0 border-b-2 border-error/50 focus:border-error focus:ring-0 text-sm font-medium p-0 pb-2 appearance-none">
+<option disabled="" selected="" value="">Select Zone</option>
+<option>Dry Dock A</option>
+<option>Pier 12</option>
+<option>Hull Assembly Wing</option>
+</select>
+<span class="text-[10px] text-error font-bold mt-1 block">Specify physical proximity.</span>
+</div>
+<div class="col-span-1 relative">
+<label class="block text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant mb-2">Equipment Asset</label>
+<div class="relative flex items-center group">
+<input class="w-full bg-surface-container-low border-0 border-b-2 border-slate-200 text-sm font-medium p-0 pb-2 text-slate-400 italic" disabled="" type="text" value="Fetching asset registry..."/>
+<div class="absolute right-0 bottom-3">
+<div class="w-4 h-4 border-2 border-secondary/20 border-t-secondary rounded-full animate-spin"></div>
+</div>
+</div>
+<span class="text-[10px] text-slate-400 font-medium mt-1 block">Equipment selector is synchronizing...</span>
+</div>
+<div class="col-span-2">
+<label class="block text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant mb-2">Detailed Observation</label>
+<textarea class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 text-sm p-0 pb-2 placeholder:text-slate-300" placeholder="Describe the sequence of events..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<!-- Severity Matrix -->
+<div class="bg-surface-container-low p-8 border-l-4 border-tertiary-fixed-dim">
+<h3 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
+<span class="w-4 h-[1px] bg-slate-300"></span>
+                                Severity Classification
+                            </h3>
+<div class="flex gap-4">
+<button class="flex-1 py-4 px-2 border-2 border-slate-200 bg-white text-center rounded hover:border-slate-300 transition-all">
+<div class="text-[10px] font-black uppercase mb-1">Low</div>
+<div class="text-[8px] text-slate-400 uppercase">Minor Hazard</div>
+</button>
+<button class="flex-1 py-4 px-2 border-2 border-tertiary-fixed-dim bg-white text-center rounded ring-4 ring-tertiary-fixed-dim/10">
+<div class="text-[10px] font-black uppercase text-on-tertiary-fixed mb-1">Moderate</div>
+<div class="text-[8px] text-on-tertiary-fixed-variant uppercase">Potential Delay</div>
+</button>
+<button class="flex-1 py-4 px-2 border-2 border-slate-200 bg-white text-center rounded hover:border-slate-300 transition-all opacity-50 grayscale">
+<div class="text-[10px] font-black uppercase mb-1">Critical</div>
+<div class="text-[8px] text-slate-400 uppercase">Immediate Danger</div>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column (Sidebar Actions & Blocked Media) -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Media Upload (Blocked State) -->
+<div class="bg-surface-container-lowest p-8 border border-outline-variant/10 relative overflow-hidden group">
+<!-- Blocked Overlay -->
+<div class="absolute inset-0 bg-slate-900/10 backdrop-blur-[2px] z-10 flex flex-col items-center justify-center p-8 text-center">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg mb-4 text-slate-900">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<h4 class="text-sm font-bold text-slate-900 mb-1">Permission Restricted</h4>
+<p class="text-[11px] text-slate-700 leading-relaxed">Your current role (<b>Safety Observer - Junior</b>) does not have authorization to upload direct video evidence. Contact the Port Marshal.</p>
+<button class="mt-4 px-4 py-2 bg-white text-[10px] font-black uppercase tracking-widest text-slate-900 shadow-sm border border-slate-200">Request Access</button>
+</div>
+<h3 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
+<span class="w-4 h-[1px] bg-slate-300"></span>
+                                Media Upload
+                            </h3>
+<div class="space-y-4 opacity-30">
+<div class="border-2 border-dashed border-slate-200 p-8 rounded flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-slate-300">movie</span>
+<span class="text-[10px] font-bold text-slate-400 mt-2">MP4, MOV, AVI</span>
+</div>
+<div class="p-4 bg-slate-50 rounded flex items-center gap-3">
+<div class="w-10 h-10 bg-slate-200 rounded"></div>
+<div class="flex-1">
+<div class="h-2 w-24 bg-slate-200 rounded mb-2"></div>
+<div class="h-1 w-12 bg-slate-200 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Checklist -->
+<div class="bg-primary text-white p-8">
+<h3 class="text-xs font-black uppercase tracking-widest text-blue-300 mb-6 flex items-center gap-2">
+<span class="w-4 h-[1px] bg-blue-700"></span>
+                                Required Next Steps
+                            </h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-blue-400 text-lg">check_circle</span>
+<span class="text-xs font-medium">Clear area of unauthorized personnel</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-blue-400 text-lg">radio_button_unchecked</span>
+<span class="text-xs font-medium">Notify Vessel Superintendent</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-blue-400 text-lg">radio_button_unchecked</span>
+<span class="text-xs font-medium">Deploy secondary spill containment</span>
+</li>
+</ul>
+</div>
+<!-- Incident Map Context -->
+<div class="aspect-video relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="top-down satellite view of a busy industrial shipping port with container ships and cranes in sharp detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnNP7_VOAEEW-0vjrqctKcq5cKhGJ-PiDkjFMCJhRGXjFrqCfCKeBRdWaQ1mHcUO2QCFGbv_U4KpWszk7jpMfQg6hJw6giwO3-vGdfmGOQTqYHApJYBZNCdRJzTxR2KfA1mVSU2pdj4a2YXIvQn5BUxo2U99rhLcYqlFrl4q5e36uTIdHznXk6I4scGhIGTvVIk6ILxSD0lNranW5X9q8i0c1j9yQ29Yjn-DF2SkAGJW-gyVHW0UQOEymU8W-XQF9iEsG84spsfKg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<div class="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-1">Active Sector</div>
+<div class="text-white font-bold text-sm">North-West Assembly Yard</div>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="w-8 h-8 bg-error rounded-full animate-ping absolute opacity-50"></div>
+<div class="w-8 h-8 bg-error rounded-full relative flex items-center justify-center shadow-2xl">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

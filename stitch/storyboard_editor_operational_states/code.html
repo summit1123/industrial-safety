@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Storyboard Editor | Maritime Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#fbbc00",
+              "on-tertiary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "primary-container": "#002147",
+              "on-primary": "#ffffff",
+              "surface-dim": "#d8dadd",
+              "on-secondary-container": "#035584",
+              "on-tertiary-fixed": "#261a00",
+              "on-primary-fixed": "#001b3d",
+              "on-background": "#191c1e",
+              "primary-fixed-dim": "#aec7f6",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f2f4f7",
+              "surface-bright": "#f7f9fc",
+              "primary": "#000a1e",
+              "on-primary-fixed-variant": "#2d476f",
+              "secondary-container": "#90c9ff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-container": "#ae8100",
+              "primary-fixed": "#d6e3ff",
+              "tertiary-fixed": "#ffdfa0",
+              "surface-container": "#eceef1",
+              "on-secondary-fixed-variant": "#004a75",
+              "on-tertiary-fixed-variant": "#5c4300",
+              "surface-container-highest": "#e0e3e6",
+              "outline-variant": "#c4c6cf",
+              "inverse-surface": "#2d3133",
+              "background": "#f7f9fc",
+              "inverse-on-surface": "#eff1f4",
+              "tertiary": "#100900",
+              "on-surface": "#191c1e",
+              "surface-container-high": "#e6e8eb",
+              "secondary": "#206393",
+              "surface-tint": "#465f88",
+              "secondary-fixed": "#cee5ff",
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9fc",
+              "outline": "#74777f",
+              "inverse-primary": "#aec7f6",
+              "secondary-fixed-dim": "#96ccff",
+              "on-surface-variant": "#44474e",
+              "on-primary-container": "#708ab5",
+              "on-secondary-fixed": "#001d32",
+              "on-error": "#ffffff",
+              "tertiary-container": "#2d1f00",
+              "surface-variant": "#e0e3e6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-industrial-gradient {
+            background: linear-gradient(145deg, #000a1e 0%, #002147 100%);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(196, 198, 207, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background selection:bg-secondary-container">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col h-full sticky top-0 left-0 h-screen w-64 border-r-0 bg-slate-100 dark:bg-slate-900 z-50">
+<div class="p-6">
+<div class="text-xl font-bold tracking-tight text-blue-900 dark:text-white font-headline">Maritime Sentinel</div>
+<div class="text-xs tracking-wider uppercase text-slate-500 mt-1 font-label">Shipyard OPS</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-xs tracking-wider uppercase font-label">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-xs tracking-wider uppercase font-label">Safety Log</span>
+</a>
+<!-- Active Tab: Storyboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-blue-900 dark:text-white font-bold border-r-4 border-blue-900 dark:border-blue-400 bg-white/50 dark:bg-slate-800/50 transition-none rounded-l-lg group" href="#">
+<span class="material-symbols-outlined">movie_edit</span>
+<span class="text-xs tracking-wider uppercase font-label">Storyboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="text-xs tracking-wider uppercase font-label">Render Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="text-xs tracking-wider uppercase font-label">Admin</span>
+</a>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full bg-industrial-gradient text-on-primary py-3 px-4 rounded-lg font-headline font-bold text-sm shadow-sm flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Incident
+                </button>
+</div>
+<div class="p-4 bg-slate-200 dark:bg-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+<span class="text-xs tracking-wider uppercase font-label">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-xs tracking-wider uppercase font-label">Settings</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50 bg-white dark:bg-slate-950 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<h1 class="text-lg font-black text-blue-950 dark:text-blue-100 font-headline uppercase tracking-tight">Safety Command</h1>
+<div class="flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 font-label text-sm transition-colors" href="#">Vessels</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 font-label text-sm transition-colors" href="#">Personnel</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-100 font-label text-sm transition-colors" href="#">Equipment</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="px-3 py-1 bg-secondary-container/20 text-secondary text-xs font-bold rounded flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary rounded-full"></span>
+                        System Status: Active
+                    </div>
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-900">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-900">cloud_done</span>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="Administrator profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional maritime engineer wearing a navy blue uniform in a bright office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6ftd8pNUHPn-0VShKf2kI63E8uVAw35Eupt2VIjZOItSw66I2KHH1Flm8pgxmAwX743CbiiIfUycsF4wMG-gVw4HiMIDiOtKJJR6RngsVTJvNyM6CGMbSk329LkPJo8N3f_LC6iH1_qqmq0RKamMTMe5E4J4I8nKu6L-p8aluz2XnNhNX0Hj9XebvI81V7TvcS2qCmsT1iyVRd0zU47E1ce8e_CCV8rx2h54GL105LA5bV6sPQz93I8Ry2mxHY9JlPFH4f1YbPM0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Editor Canvas -->
+<div class="p-8 space-y-8 flex-1">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-extrabold text-primary font-headline tracking-tight">Storyboard Editor</h2>
+<p class="text-on-surface-variant font-body mt-1">Operational Visualization for Vessel SV-942 Incident Report</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 rounded ghost-border text-on-surface hover:bg-surface-container-low transition-colors font-label font-semibold text-sm">
+                            Export PDF
+                        </button>
+<!-- Blocked Render Button -->
+<div class="relative group">
+<button class="px-6 py-2 rounded bg-surface-container-highest text-outline font-headline font-bold text-sm cursor-not-allowed flex items-center gap-2" disabled="">
+<span class="material-symbols-outlined text-sm">lock</span>
+                                Render Sequence
+                            </button>
+<!-- Tooltip -->
+<div class="absolute bottom-full right-0 mb-2 w-64 p-3 bg-primary text-on-primary text-xs rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+<p class="font-bold mb-1">Action Blocked</p>
+<p class="text-on-primary-fixed-variant">Cannot render sequence until all required safety checks and scene descriptions are completed.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Industrial Warning Bar -->
+<div class="bg-tertiary-fixed-dim/10 border-l-4 border-tertiary-fixed-dim p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-sm font-semibold text-on-tertiary-fixed">Safety Integrity Check: Pending. System requires 3 validated scene frames before processing.</span>
+</div>
+<button class="text-xs font-bold uppercase tracking-widest text-on-tertiary-fixed-variant hover:underline">View Checklist</button>
+</div>
+<!-- Main Bento Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left: Preview / Loading AI -->
+<div class="col-span-8 space-y-6">
+<div class="aspect-video bg-surface-container-low rounded-xl relative overflow-hidden flex items-center justify-center">
+<!-- Background texture for depth -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#000 1px, transparent 0); background-size: 20px 20px;"></div>
+<!-- Loading State: AI Reference Frame -->
+<div class="text-center space-y-6 z-10">
+<div class="relative inline-block">
+<div class="w-24 h-24 border-4 border-secondary-container border-t-secondary rounded-full animate-spin"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl">psychology</span>
+</div>
+</div>
+<div class="space-y-2">
+<h3 class="text-xl font-bold font-headline text-primary">Generating AI Reference Frame</h3>
+<p class="text-sm text-on-surface-variant max-w-xs mx-auto">Analyzing shipyard schematics and vessel orientation to synthesize 3D perspective...</p>
+</div>
+<div class="w-64 h-1 bg-surface-container rounded-full overflow-hidden mx-auto">
+<div class="h-full bg-secondary w-2/3"></div>
+</div>
+</div>
+</div>
+<!-- Timeline: No Scenes State -->
+<div class="bg-surface-container-lowest p-8 rounded-xl ghost-border space-y-6">
+<div class="flex justify-between items-center">
+<h3 class="font-headline font-bold text-lg uppercase tracking-wide">Sequence Timeline</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-outline text-[10px] font-bold rounded uppercase">00:00:00</span>
+</div>
+</div>
+<div class="h-48 border-2 border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center text-center p-6 bg-surface-container-low/30">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-outline">add_to_photos</span>
+</div>
+<h4 class="font-headline font-bold text-on-surface">No scenes added to timeline</h4>
+<p class="text-sm text-on-surface-variant mt-2 max-w-sm">Start by adding a reference point from the shipyard map or using the AI frame generator above.</p>
+<button class="mt-4 px-4 py-2 bg-white ghost-border rounded text-sm font-bold text-secondary hover:bg-secondary-fixed transition-colors">
+                                    Add First Scene
+                                </button>
+</div>
+</div>
+</div>
+<!-- Right: Parameters & Assets -->
+<div class="col-span-4 space-y-8">
+<!-- Scene Parameters -->
+<div class="bg-surface-container-low p-6 rounded-xl space-y-6">
+<h3 class="font-headline font-bold text-sm uppercase tracking-widest text-primary">Scene Config</h3>
+<div class="space-y-4">
+<div>
+<label class="text-[10px] font-bold text-outline-variant uppercase tracking-widest mb-2 block">Vessel Selection</label>
+<div class="bg-surface-container-lowest p-3 rounded ghost-border flex items-center justify-between">
+<span class="text-sm font-medium">SV-942 (Docksid 4)</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold text-outline-variant uppercase tracking-widest mb-2 block">Perspective Type</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-2 text-xs font-bold border-2 border-secondary bg-white text-secondary rounded">Isometric</button>
+<button class="p-2 text-xs font-bold border-2 border-transparent bg-surface-container text-outline rounded hover:bg-surface-container-high">Top-Down</button>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold text-outline-variant uppercase tracking-widest mb-2 block">Asset Layering</label>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest rounded text-xs">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">layers</span> Hull Mesh</span>
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest rounded text-xs">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">layers</span> Gantry Crane</span>
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest rounded text-xs opacity-50">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">layers</span> Personnel Markers</span>
+<span class="material-symbols-outlined text-outline text-sm">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Safety Checklist -->
+<div class="bg-surface-container-highest p-6 rounded-xl">
+<h3 class="font-headline font-bold text-sm uppercase tracking-widest text-primary mb-4">Required Validation</h3>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-error text-xl">cancel</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Initial Impact Vector</p>
+<p class="text-[10px] text-on-surface-variant">Coordinate data missing for Hull Section B-14</p>
+</div>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-xl">error</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Environmental Conditions</p>
+<p class="text-[10px] text-on-surface-variant">Wind speed data (24kt) requires verification</p>
+</div>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Vessel Blueprint Sync</p>
+<p class="text-[10px] text-on-surface-variant">LOD 400 models successfully mapped</p>
+</div>
+</li>
+</ul>
+<div class="mt-6 pt-6 border-t border-outline-variant/30 text-center">
+<span class="text-[10px] font-bold text-outline-variant uppercase tracking-[0.2em]">Safety Locked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
