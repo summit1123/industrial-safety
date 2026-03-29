@@ -1,0 +1,958 @@
+openapi: 3.1.0
+info:
+  title: Safety Replay API
+  version: 0.1.0
+  description: API contract for shipyard incident-to-learning platform.
+servers:
+  - url: https://api.example.com/api/v1
+security:
+  - bearerAuth: []
+paths:
+  /auth/me:
+    get:
+      summary: Get current user
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  /assets/upload-url:
+    post:
+      summary: Create presigned upload URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [filename, contentType, purpose]
+              properties:
+                filename:
+                  type: string
+                contentType:
+                  type: string
+                purpose:
+                  type: string
+                  enum: [incident_media, voice_note, knowledge_doc, lesson_asset]
+      responses:
+        '200':
+          description: Presigned upload config
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [assetId, uploadUrl, method]
+                properties:
+                  assetId:
+                    type: string
+                    format: uuid
+                  uploadUrl:
+                    type: string
+                  method:
+                    type: string
+                    enum: [PUT]
+  /equipment:
+    get:
+      summary: List equipment
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Equipment list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Equipment'
+                  total:
+                    type: integer
+    post:
+      summary: Create equipment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EquipmentCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Equipment'
+  /incidents:
+    get:
+      summary: List incidents
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [draft, submitted, reviewed, archived]
+        - in: query
+          name: equipmentId
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [accident, near_miss, hazard_observation, stop_work]
+      responses:
+        '200':
+          description: Incident list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Incident'
+                  total:
+                    type: integer
+    post:
+      summary: Create incident
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncidentCreate'
+      responses:
+        '201':
+          description: Incident created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+  /incidents/{incidentId}:
+    get:
+      summary: Get incident detail
+      parameters:
+        - $ref: '#/components/parameters/IncidentId'
+      responses:
+        '200':
+          description: Incident detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentDetail'
+    patch:
+      summary: Update incident
+      parameters:
+        - $ref: '#/components/parameters/IncidentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncidentUpdate'
+      responses:
+        '200':
+          description: Incident updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+  /incidents/{incidentId}/submit:
+    post:
+      summary: Submit incident for review
+      parameters:
+        - $ref: '#/components/parameters/IncidentId'
+      responses:
+        '202':
+          description: Submitted
+  /incidents/{incidentId}/normalize:
+    post:
+      summary: Trigger AI normalization
+      parameters:
+        - $ref: '#/components/parameters/IncidentId'
+      responses:
+        '202':
+          description: Normalization job started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+  /lessons:
+    get:
+      summary: List lessons
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [draft, in_review, rendering, ready, published, archived]
+        - in: query
+          name: equipmentId
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Lesson list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Lesson'
+                  total:
+                    type: integer
+    post:
+      summary: Create lesson draft from incidents
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [incidentIds, equipmentId, lessonType]
+              properties:
+                incidentIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                equipmentId:
+                  type: string
+                  format: uuid
+                lessonType:
+                  type: string
+                  enum: [briefing, standard, deep_dive]
+                targetLanguages:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '202':
+          description: Lesson generation started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+  /lessons/{lessonId}:
+    get:
+      summary: Get lesson detail
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      responses:
+        '200':
+          description: Lesson detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonDetail'
+    patch:
+      summary: Update lesson metadata
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonUpdate'
+      responses:
+        '200':
+          description: Lesson updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lesson'
+  /lessons/{lessonId}/storyboard:
+    get:
+      summary: Get storyboard
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      responses:
+        '200':
+          description: Storyboard
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Storyboard'
+    put:
+      summary: Replace storyboard
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Storyboard'
+      responses:
+        '200':
+          description: Storyboard saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Storyboard'
+  /lessons/{lessonId}/render:
+    post:
+      summary: Start render pipeline
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                profile:
+                  type: string
+                  enum: [preview, standard, publish]
+                  default: standard
+      responses:
+        '202':
+          description: Render job started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+  /lessons/{lessonId}/publish:
+    post:
+      summary: Publish lesson
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      responses:
+        '200':
+          description: Published lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lesson'
+  /jobs/{jobId}:
+    get:
+      summary: Get async job status
+      parameters:
+        - $ref: '#/components/parameters/JobId'
+      responses:
+        '200':
+          description: Job detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+  /assignments:
+    post:
+      summary: Create lesson assignments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignmentCreate'
+      responses:
+        '201':
+          description: Assignments created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Assignment'
+  /me/assignments:
+    get:
+      summary: List my assignments
+      responses:
+        '200':
+          description: My assignments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Assignment'
+  /assignments/{assignmentId}/start:
+    post:
+      summary: Start assignment
+      parameters:
+        - $ref: '#/components/parameters/AssignmentId'
+      responses:
+        '200':
+          description: Started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+  /assignments/{assignmentId}/complete:
+    post:
+      summary: Complete assignment after video viewing
+      parameters:
+        - $ref: '#/components/parameters/AssignmentId'
+      responses:
+        '200':
+          description: Completed assignment state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+  /assignments/{assignmentId}/quiz-attempts:
+    post:
+      summary: Submit quiz attempt
+      parameters:
+        - $ref: '#/components/parameters/AssignmentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizAttemptCreate'
+      responses:
+        '201':
+          description: Quiz attempt stored
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizAttempt'
+  /webhooks/openai/video:
+    post:
+      summary: Receive OpenAI video webhook events
+      responses:
+        '204':
+          description: Accepted
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IncidentId:
+      in: path
+      name: incidentId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    LessonId:
+      in: path
+      name: lessonId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    JobId:
+      in: path
+      name: jobId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    AssignmentId:
+      in: path
+      name: assignmentId
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    User:
+      type: object
+      required: [id, email, name, role, tenantId]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        role:
+          type: string
+          enum: [hse_admin, reviewer, foreman, worker, executive]
+        tenantId:
+          type: string
+          format: uuid
+        locale:
+          type: string
+    Equipment:
+      type: object
+      required: [id, tenantId, name, category]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        siteId:
+          type: string
+          format: uuid
+          nullable: true
+        name:
+          type: string
+        category:
+          type: string
+        subcategory:
+          type: string
+          nullable: true
+        manufacturer:
+          type: string
+          nullable: true
+        modelNumber:
+          type: string
+          nullable: true
+        locationZone:
+          type: string
+          nullable: true
+        active:
+          type: boolean
+          default: true
+    EquipmentCreate:
+      type: object
+      required: [name, category]
+      properties:
+        siteId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        category:
+          type: string
+        subcategory:
+          type: string
+        manufacturer:
+          type: string
+        modelNumber:
+          type: string
+        locationZone:
+          type: string
+    IncidentCreate:
+      type: object
+      required:
+        [equipmentId, type, occurredAt, shortTitle, narrative]
+      properties:
+        siteId:
+          type: string
+          format: uuid
+        contractorId:
+          type: string
+          format: uuid
+          nullable: true
+        equipmentId:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [accident, near_miss, hazard_observation, stop_work]
+        occurredAt:
+          type: string
+          format: date-time
+        shift:
+          type: string
+          nullable: true
+        locationZone:
+          type: string
+          nullable: true
+        shortTitle:
+          type: string
+        narrative:
+          type: string
+        immediateRisk:
+          type: string
+          nullable: true
+        actualOutcome:
+          type: string
+          nullable: true
+        contributingFactors:
+          type: array
+          items:
+            type: string
+        correctiveActions:
+          type: array
+          items:
+            type: string
+        mediaAssetIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        voiceAssetId:
+          type: string
+          format: uuid
+          nullable: true
+    IncidentUpdate:
+      type: object
+      properties:
+        shortTitle:
+          type: string
+        narrative:
+          type: string
+        immediateRisk:
+          type: string
+        actualOutcome:
+          type: string
+        contributingFactors:
+          type: array
+          items:
+            type: string
+        correctiveActions:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [draft, submitted, reviewed, archived]
+    Incident:
+      type: object
+      required: [id, equipmentId, type, occurredAt, shortTitle, narrative, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        siteId:
+          type: string
+          format: uuid
+          nullable: true
+        contractorId:
+          type: string
+          format: uuid
+          nullable: true
+        equipmentId:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [accident, near_miss, hazard_observation, stop_work]
+        occurredAt:
+          type: string
+          format: date-time
+        shortTitle:
+          type: string
+        narrative:
+          type: string
+        status:
+          type: string
+          enum: [draft, submitted, reviewed, archived]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    IncidentDetail:
+      allOf:
+        - $ref: '#/components/schemas/Incident'
+        - type: object
+          properties:
+            media:
+              type: array
+              items:
+                $ref: '#/components/schemas/MediaAsset'
+            taxonomy:
+              $ref: '#/components/schemas/IncidentTaxonomy'
+    IncidentTaxonomy:
+      type: object
+      properties:
+        equipmentCategory:
+          type: string
+        workCategory:
+          type: string
+        riskType:
+          type: string
+        energySource:
+          type: string
+        failureMode:
+          type: string
+        rootCauseBucket:
+          type: string
+        controlGapBucket:
+          type: string
+        hazardSummary:
+          type: string
+        unsafeConditionSummary:
+          type: string
+        safeBehaviorSummary:
+          type: string
+    MediaAsset:
+      type: object
+      required: [id, kind, url]
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum: [image, video, audio, document, subtitle, thumbnail]
+        url:
+          type: string
+        mimeType:
+          type: string
+        durationSec:
+          type: number
+          nullable: true
+        width:
+          type: integer
+          nullable: true
+        height:
+          type: integer
+          nullable: true
+    Lesson:
+      type: object
+      required: [id, equipmentId, lessonType, title, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        equipmentId:
+          type: string
+          format: uuid
+        lessonType:
+          type: string
+          enum: [briefing, standard, deep_dive]
+        title:
+          type: string
+        status:
+          type: string
+          enum: [draft, in_review, rendering, ready, published, archived]
+        targetLanguages:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    LessonUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        targetLanguages:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [draft, in_review, rendering, ready, published, archived]
+    LessonDetail:
+      allOf:
+        - $ref: '#/components/schemas/Lesson'
+        - type: object
+          properties:
+            storyboard:
+              $ref: '#/components/schemas/Storyboard'
+            quiz:
+              type: array
+              items:
+                $ref: '#/components/schemas/QuizQuestion'
+            assets:
+              type: array
+              items:
+                $ref: '#/components/schemas/MediaAsset'
+    Storyboard:
+      type: object
+      required: [lessonId, scenes]
+      properties:
+        lessonId:
+          type: string
+          format: uuid
+        scenes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Scene'
+    Scene:
+      type: object
+      required: [id, order, durationSec, sceneType, cameraPlan, promptText]
+      properties:
+        id:
+          type: string
+          format: uuid
+        order:
+          type: integer
+        sceneType:
+          type: string
+          enum: [intro, hazard_setup, unsafe_precursor, pause_highlight, correct_method, checklist, outro]
+        durationSec:
+          type: integer
+          minimum: 4
+          maximum: 20
+        cameraPlan:
+          type: string
+        promptText:
+          type: string
+        continuityMode:
+          type: string
+          enum: [FRAME_HANDOFF, VIDEO_EXTENSION, NONE]
+        inputReferenceAssetId:
+          type: string
+          format: uuid
+          nullable: true
+        narration:
+          type: object
+          additionalProperties:
+            type: string
+        captions:
+          type: object
+          additionalProperties:
+            type: string
+        sourceRefs:
+          type: array
+          items:
+            type: string
+    Job:
+      type: object
+      required: [id, type, status, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, waiting_external, retrying, failed, completed, cancelled]
+        progress:
+          type: number
+          minimum: 0
+          maximum: 100
+        error:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    AssignmentCreate:
+      type: object
+      required: [lessonId, assigneeUserIds]
+      properties:
+        lessonId:
+          type: string
+          format: uuid
+        assigneeUserIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        dueAt:
+          type: string
+          format: date-time
+          nullable: true
+    Assignment:
+      type: object
+      required: [id, lessonId, assigneeUserId, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        assigneeUserId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [assigned, started, completed, overdue]
+        startedAt:
+          type: string
+          format: date-time
+          nullable: true
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+    QuizQuestion:
+      type: object
+      required: [id, type, prompt, choices]
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [single_choice, multiple_choice, true_false, ordering]
+        prompt:
+          type: string
+        choices:
+          type: array
+          items:
+            type: string
+    QuizAttemptCreate:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          type: array
+          items:
+            type: object
+            required: [questionId, answer]
+            properties:
+              questionId:
+                type: string
+                format: uuid
+              answer:
+                oneOf:
+                  - type: string
+                  - type: array
+                    items:
+                      type: string
+        acknowledged:
+          type: boolean
+          default: true
+    QuizAttempt:
+      type: object
+      required: [id, score, passed, answers]
+      properties:
+        id:
+          type: string
+          format: uuid
+        score:
+          type: number
+        passed:
+          type: boolean
+        answers:
+          type: array
+          items:
+            type: object
+            properties:
+              questionId:
+                type: string
+                format: uuid
+              correct:
+                type: boolean

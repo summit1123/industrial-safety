@@ -33,6 +33,18 @@
   - 화면별 프롬프트
   - 복붙 가능한 예시
 
+### 5. 실행 코드 골격
+- `apps/web/`
+  - React + Vite 기반 웹앱 골격
+  - 주요 라우트: dashboard, incident create, storyboard, render job, worker player
+- `apps/api/`
+  - Node 기반 mock API 서버
+  - health, incidents, storyboard generation, render job 예제 엔드포인트 포함
+- `packages/contracts/shipyard_safety_openapi.yaml`
+  - 외부에 있던 OpenAPI 스펙을 저장소 안으로 통합한 계약 파일
+- `docs/reference/`
+  - PRD 및 Figma brief 원본 참조 문서
+
 ## 권장 사용 순서
 1. `shipyard_safety_video_generator_mvp_scope.md`를 읽고 제품 범위를 고정한다.
 2. `stitch_design_prompt_guide.md`를 사용해 1차 디자인 시안을 생성한다.
@@ -40,12 +52,19 @@
 4. 템플릿 파일을 복제해 실제 운영 파일로 채운다.
 5. sprint 단위로 구현과 검증을 반복한다.
 
+## 실행 방법
+1. 루트에서 `npm install`
+2. 웹앱 실행: `npm run dev:web`
+3. API 실행: `npm run dev:api`
+4. 전체 빌드 검증: `npm run build`
+
 ## 현재 프로젝트의 1차 우선순위
 - 디자인 시안 생성
 - 사고 입력 화면 정의
 - storyboard 구조 정의
 - scene render job 구조 정의
 - frame handoff continuity 구조 정의
+- 프론트엔드와 백엔드 계약 정렬
 
 ## 다음에 만들 실전 파일
 실제 작업을 시작할 때는 아래 파일들을 템플릿에서 복제해 채우는 것을 권장한다.
